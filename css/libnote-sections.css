@@ -321,18 +321,6 @@
   background: var(--accent-cyan);
 }
 
-.ln-stack-bar {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 24px;
-  padding: 16px 20px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 14px;
-  background: rgba(15, 22, 30, 0.72);
-  backdrop-filter: blur(12px);
-}
 
 .ln-stack-label {
   color: var(--accent-cyan);
