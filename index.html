@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Libnote — Презентация студенческого навигатора литературы</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/sections.css">
+  <link rel="stylesheet" href="css/showcase.css">
+  <link rel="stylesheet" href="css/features.css">
+  <link rel="stylesheet" href="css/footer.css">
+  <link rel="stylesheet" href="css/presentation.css">
+</head>
+<body>
+
+  <!-- ФИКСИРОВАННАЯ ШАПКА ПРЕЗЕНТАЦИИ -->
+  <header class="navbar">
+    <div class="navbar-left">
+      <a href="#slide-0" data-goto-slide="0" class="logo">
+        <span class="logo-main">LIBNOTE</span>
+        <span class="logo-sub">COLLEGE EDITION</span>
+      </a>
+      <nav class="nav-links" aria-label="Навигация по слайдам">
+        <a href="#slide-1" data-goto-slide="1">О приложении</a>
+        <a href="#slide-2" data-goto-slide="2">Сценарии и маскот</a>
+        <a href="#slide-3" data-goto-slide="3">Экраны</a>
+        <a href="#slide-4" data-goto-slide="4">Технологии</a>
+        <a href="#slide-5" data-goto-slide="5">FAQ</a>
+      </nav>
+    </div>
+    <a href="libnote.apk" download="libnote.apk" class="btn btn-primary">
+      Скачать APK на Android ↓
+    </a>
+  </header>
+
+  <!-- БОКОВАЯ ПАНЕЛЬ СЛАЙДОВ -->
+  <aside class="deck-nav" aria-label="Слайды презентации">
+    <div class="deck-counter"><b id="deck-current">01</b> / 07</div>
+    <div class="deck-dots" role="tablist">
+      <button type="button" class="deck-dot is-active" data-slide-index="0" aria-selected="true">
+        <span class="deck-dot-label">01 · Старт</span>
+        <span class="deck-dot-circle"></span>
+      </button>
+      <button type="button" class="deck-dot" data-slide-index="1" aria-selected="false">
+        <span class="deck-dot-label">02 · О проекте</span>
+        <span class="deck-dot-circle"></span>
+      </button>
+      <button type="button" class="deck-dot" data-slide-index="2" aria-selected="false">
+        <span class="deck-dot-label">03 · Маскот</span>
+        <span class="deck-dot-circle"></span>
+      </button>
+      <button type="button" class="deck-dot" data-slide-index="3" aria-selected="false">
+        <span class="deck-dot-label">04 · Приложение</span>
+        <span class="deck-dot-circle"></span>
+      </button>
+      <button type="button" class="deck-dot" data-slide-index="4" aria-selected="false">
+        <span class="deck-dot-label">05 · Архитектура</span>
+        <span class="deck-dot-circle"></span>
+      </button>
+      <button type="button" class="deck-dot" data-slide-index="5" aria-selected="false">
+        <span class="deck-dot-label">06 · Вопросы</span>
+        <span class="deck-dot-circle"></span>
+      </button>
+      <button type="button" class="deck-dot" data-slide-index="6" aria-selected="false">
+        <span class="deck-dot-label">07 · Скачать</span>
+        <span class="deck-dot-circle"></span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- СТРЕЛКИ ЛИСТАНИЯ В УГЛУ -->
+  <div class="deck-arrows">
+    <button type="button" class="deck-arrow-btn" id="deck-prev" aria-label="Предыдущий слайд" disabled>↑</button>
+    <button type="button" class="deck-arrow-btn" id="deck-next" aria-label="Следующий слайд">↓</button>
+  </div>
+
+  <!-- ОКНО ПРЕЗЕНТАЦИИ -->
+  <main class="deck-viewport">
+    <div class="deck-track" id="deck-track">
+
+      <!-- СЛАЙД 01: HERO -->
+      <div class="deck-slide" id="slide-0">
+        <section class="hero">
+          <video class="bg-video" autoplay loop muted playsinline>
+            <source src="bg-video.mp4" type="video/mp4">
+          </video>
+          <div class="hero-overlay"></div>
+
+          <div class="hero-container">
+            <div class="hero-content reveal-block">
+              <span class="eyebrow">СТУДЕНЧЕСКИЙ НАВИГАТОР УЧЕБНОЙ И НАУЧНОЙ ЛИТЕРАТУРЫ</span>
+              <h1 class="hero-title">ВАША БИБЛИОТЕКА — ВАШИ ЗНАНИЯ</h1>
+              <p class="hero-subtitle">
+                ЕДИНЫЙ КАТАЛОГ ПОСОБИЙ, УМНЫЙ ПОИСК ПО ДИСЦИПЛИНАМ И АВТОРАМ, ВСТРОЕННАЯ ЧИТАЛКА И ЛИЧНЫЕ КОНСПЕКТЫ БЕЗ РЕГИСТРАЦИИ.
+              </p>
+
+              <div class="hero-actions">
+                <a href="libnote.apk" download="libnote.apk" class="btn btn-primary">
+                  Скачать APK (Android 8.0+)
+                </a>
+                <a href="#slide-1" data-goto-slide="1" class="btn btn-outline">
+                  Листать презентацию ↓
+                </a>
+              </div>
+
+
+              <div class="hero-meta">
+                <span>Android 8.0+</span>
+                <span>•</span>
+                <span>Kotlin &amp; Jetpack Compose</span>
+                <span>•</span>
+                <span>100% Офлайн-полка</span>
+                <span>•</span>
+                <span>Без регистрации</span>
+              </div>
+            </div>
+
+            <p class="hero-bottom-caption">
+              Используйте колёсико мыши, клавиши ↑ ↓ или точки справа для переключения слайдов презентации.
+            </p>
+          </div>
+        </section>
+      </div>
+
+      <!-- СЛАЙД 02: О ПРИЛОЖЕНИИ И СТАТИСТИКА -->
+      <div class="deck-slide" id="slide-1">
+        <section class="about-section" id="about">
+          <video class="bg-video" autoplay loop muted playsinline>
+            <source src="bg-video-2.mp4" type="video/mp4">
+          </video>
+          <div class="about-overlay"></div>
+
+          <div class="about-container">
+            <div class="about-text reveal-block">
+              <span class="eyebrow">01 / ЧТО ТАКОЕ LIBNOTE?</span>
+              <h2 class="section-title">УЧЕБНАЯ ЛИТЕРАТУРА ВСЕГДА ПОД РУКОЙ</h2>
+              <p>
+                Libnote — студенческий навигатор учебной и научной литературы с активной офлайн-поддержкой. Ищите нужные издания на русском языке и выстраивайте маршрут подготовки к занятиям.
+              </p>
+              <p>
+                Вас ждут умный поиск по авторам и дисциплинам, рейтинги LiveLib, встроенная читалка с закладками, озвучка аннотаций и проверка наличия книг в магазинах — всё без регистрации.
+              </p>
+            </div>
+
+            <div class="stats-grid">
+              <div class="stat-item reveal-stat">
+                <div class="stat-icon">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+                  </svg>
+                </div>
+                <div class="stat-number" data-target="40" data-suffix=" млн+">40 млн+</div>
+                <div class="stat-label">КНИГ В КАТАЛОГАХ GOOGLE BOOKS &amp; OPEN LIBRARY</div>
+              </div>
+
+              <div class="stat-item reveal-stat">
+                <div class="stat-icon">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>
+                  </svg>
+                </div>
+                <div class="stat-number" data-target="6" data-suffix="">6</div>
+                <div class="stat-label">РАЗДЕЛОВ: ПОИСК, ТОП, НОВИНКИ, ФИЛЬМЫ, ПОЛКА, О НАС</div>
+              </div>
+
+              <div class="stat-item reveal-stat">
+                <div class="stat-icon">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+                  </svg>
+                </div>
+                <div class="stat-number" data-target="6" data-suffix="+">6+</div>
+                <div class="stat-label">КНИЖНЫХ СЕТЕЙ И РЕЙТИНГОВЫХ ПЛОЩАДОК</div>
+              </div>
+
+              <div class="stat-item reveal-stat">
+                <div class="stat-icon">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                  </svg>
+                </div>
+                <div class="stat-number" data-target="100" data-suffix="%">100%</div>
+                <div class="stat-label">ДОСТУП К ПОЛКЕ И ЗАМЕТКАМ ОФЛАЙН</div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- СЛАЙД 03: СЦЕНАРИИ УЧЁБЫ И ЖИВОЙ МАСКОТ -->
+      <div class="deck-slide" id="slide-2">
+        <section class="academy-section" id="navigator">
+          <video class="bg-video" autoplay loop muted playsinline>
+            <source src="bg-video-3.mp4" type="video/mp4">
+          </video>
+          <div class="academy-overlay"></div>
+
+          <div class="academy-container">
+            <div class="academy-text reveal-block">
+              <span class="eyebrow">02 / СЦЕНАРИИ УЧЁБЫ</span>
+              <h2 class="academy-title" id="role-title">РЕЖИМ ИССЛЕДОВАТЕЛЯ</h2>
+              <p class="academy-subtitle" id="role-subtitle">ПОИСК УЧЕБНОЙ И НАУЧНОЙ ЛИТЕРАТУРЫ ПО ДИСЦИПЛИНАМ</p>
+              <p class="academy-desc" id="role-desc">
+                Находите проверенные учебники, монографии и статьи по названию, автору или ISBN. Фильтруйте выдачу по году издания, количеству страниц и проверяйте наличие печатных книг в розничных сетях.
+              </p>
+            </div>
+
+            <div class="academy-mascot">
+              <canvas id="mascot-canvas" data-src="mascot_curious.webp" aria-label="Анимированный маскот Libnote"></canvas>
+            </div>
+          </div>
+
+          <div class="academy-diagonal"></div>
+
+          <div class="academy-bar">
+            <div class="academy-bar-inner">
+              <button type="button" class="role-item is-active" data-role="researcher">
+                <span class="role-badge">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                </span>
+                <span>ИССЛЕДОВАТЕЛЬ</span>
+              </button>
+
+              <button type="button" class="role-item" data-role="reader">
+                <span class="role-badge">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                </span>
+                <span>ЧИТАТЕЛЬ</span>
+              </button>
+
+              <button type="button" class="role-item" data-role="notetaker">
+                <span class="role-badge">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                </span>
+                <span>КОНСПЕКТОР</span>
+              </button>
+
+              <button type="button" class="role-item" data-role="exam">
+                <span class="role-badge">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                </span>
+                <span>ЭКСПЕРТ СЕССИИ</span>
+              </button>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ОБЁРТКА ДЛЯ СКРИПТА LIBNOTE-SECTIONS.JS -->
+      <div class="libnote-additions" style="display: contents;">
+
+        <!-- СЛАЙД 04: ВОЗМОЖНОСТИ В ДЕЙСТВИИ (ИНТЕРАКТИВНЫЙ ТЕЛЕФОН) -->
+        <div class="deck-slide" id="slide-3">
+          <section class="ln-section ln-showcase" id="showcase">
+            <div class="ln-container">
+              <div class="ln-section-heading ln-reveal" style="margin-bottom: 34px;">
+                <span class="ln-eyebrow">03 / ВОЗМОЖНОСТИ В ДЕЙСТВИИ</span>
+                <h2>Вся учебная работа — <span>в одном месте.</span></h2>
+              </div>
+
+              <div class="ln-showcase-layout">
+                <div class="ln-showcase-copy ln-reveal">
+                  <div class="ln-screen-tabs" role="tablist" aria-label="Экраны приложения Libnote">
+                    <button class="ln-screen-tab is-active" type="button" role="tab" aria-selected="true" data-screen="search" tabindex="0">
+                      <span class="ln-tab-number">01</span>
+                      <div>
+                        <strong>Поиск и рекомендации</strong>
+                        <small>По названию, автору, теме и вашим оценкам</small>
+                      </div>
+                    </button>
+                    <button class="ln-screen-tab" type="button" role="tab" aria-selected="false" data-screen="book" tabindex="-1">
+                      <span class="ln-tab-number">02</span>
+                      <div>
+                        <strong>Карточка, рейтинги и магазины</strong>
+                        <small>LiveLib, озвучка, Читай-город и Отзовик</small>
+                      </div>
+                    </button>
+                    <button class="ln-screen-tab" type="button" role="tab" aria-selected="false" data-screen="shelf" tabindex="-1">
+                      <span class="ln-tab-number">03</span>
+                      <div>
+                        <strong>Моя полка и заметки</strong>
+                        <small>Статусы чтения, поиск и конспекты офлайн</small>
+                      </div>
+                    </button>
+                    <button class="ln-screen-tab" type="button" role="tab" aria-selected="false" data-screen="reader" tabindex="-1">
+                      <span class="ln-tab-number">04</span>
+                      <div>
+                        <strong>Встроенная читалка</strong>
+                        <small>Викитека, закладки и настройка шрифта</small>
+                      </div>
+                    </button>
+                  </div>
+
+                  <div class="ln-screen-description" aria-live="polite">
+                    <span class="ln-description-kicker" id="screen-kicker">ПОИСК И ПЕРСОНАЛЬНЫЕ РЕКОМЕНДАЦИИ</span>
+                    <h3 id="screen-heading">Ищите по автору или выбирайте из подборки по оценкам</h3>
+                    <p id="screen-description">
+                      Переключайтесь между режимами «Все книги» и «Поиск по автору», получайте персональные рекомендации на основе ваших оценок и работайте в режимах «Онлайн» или «Офлайн».
+                    </p>
+                    <div class="ln-benefit">
+                      <span class="ln-benefit-icon" aria-hidden="true">✓</span>
+                      <span id="screen-benefit">Точные научные и учебные издания за пару секунд.</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- МОКАП СМАРТФОНА -->
+                <div class="ln-phone-stage ln-reveal">
+                  <div class="ln-stage-orbit ln-orbit-one" aria-hidden="true"></div>
+                  <div class="ln-stage-orbit ln-orbit-two" aria-hidden="true"></div>
+
+                  <div class="ln-phone">
+                    <div class="ln-phone-frame" style="background: #0e0f14; color: #f2f2f7;">
+                      <div class="ln-phone-status" style="color: #9ca3af;">
+                        <span>12:44</span>
+                        <span>VoLTE 4G ▮</span>
+                      </div>
+
+                      <!-- Экран 1: Поиск и рекомендации -->
+                      <div class="ln-phone-screen is-visible" data-panel="search" style="padding-top: 10px;">
+                        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 11px;">
+                          <span style="font-size: 15px; font-weight: 700; color: #fff;">Libnote</span>
+                          <span style="font-size: 8px; border: 1px solid #3f3f46; padding: 3px 9px; border-radius: 12px; color: #e4e4e7;">Онлайн</span>
+                        </div>
+
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; border: 1px solid #3f3f46; border-radius: 14px; overflow: hidden; margin-bottom: 10px; font-size: 8px; text-align: center;">
+                          <span style="padding: 6px 4px; background: #27272a; color: #fff; font-weight: 600;">✓ Все книги</span>
+                          <span style="padding: 6px 4px; color: #a1a1aa;">Поиск по автору</span>
+                        </div>
+
+                        <div style="display: flex; align-items: center; justify-content: space-between; padding: 5px 5px 5px 11px; border: 1px solid #3f3f46; border-radius: 13px; color: #71717a; background: #14151b; font-size: 8px; margin-bottom: 13px;">
+                          <span style="display: inline-flex; align-items: center; gap: 6px;">
+                            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                            Название, автор или тема...
+                          </span>
+                          <span style="display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #312e81; color: #c7d2fe;">
+                            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="7" x2="20" y2="7"/><circle cx="9" cy="7" r="2" fill="#312e81"/><line x1="4" y1="12" x2="20" y2="12"/><circle cx="15" cy="12" r="2" fill="#312e81"/><line x1="4" y1="17" x2="20" y2="17"/><circle cx="11" cy="17" r="2" fill="#312e81"/></svg>
+                          </span>
+                        </div>
+
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                          <span style="font-size: 9px; font-weight: 700; color: #f4f4f5;">Подобрано по оценкам</span>
+                          <span style="font-size: 7.5px; color: #a1a1aa;">15 книг</span>
+                        </div>
+
+                        <div class="ln-ui-book-row" style="background: #1c1d24; border-color: rgba(255,255,255,.06); border-radius: 12px;">
+                          <div class="ln-cover ln-cover-blue" style="border-radius: 6px;">ВИЗАНТИЯ<br>1958</div>
+                          <div>
+                            <span style="display: inline-block; background: #32333d; color: #d4d4d8; font-size: 6px; padding: 2px 6px; border-radius: 4px; margin-bottom: 4px;">Рекомендовано</span>
+                            <b style="color: #fff;">Очерки истории Византии</b>
+                            <small style="color: #a1a1aa;">А. П. Каждан · 1958</small>
+                          </div>
+                        </div>
+
+                        <div class="ln-ui-book-row" style="background: #1c1d24; border-color: rgba(255,255,255,.06); border-radius: 12px;">
+                          <div class="ln-cover ln-cover-sand" style="border-radius: 6px;">ИСТОРИЯ<br>1988</div>
+                          <div>
+                            <span style="display: inline-block; background: #32333d; color: #d4d4d8; font-size: 6px; padding: 2px 6px; border-radius: 4px; margin-bottom: 4px;">Рекомендовано</span>
+                            <b style="color: #fff;">История</b>
+                            <small style="color: #a1a1aa;">Leo (the Deacon) · 1988</small>
+                          </div>
+                          </div>
+                      </div>
+
+                      <!-- Экран 2: Карточка книги -->
+                      <div class="ln-phone-screen" data-panel="book" hidden style="padding-top: 10px;">
+                        <div style="font-size: 11px; font-weight: 600; color: #f4f4f5; margin-bottom: 12px;">← &nbsp;Карточка книги</div>
+
+                        <div style="display: flex; gap: 11px; align-items: center; margin-bottom: 12px;">
+                          <div class="ln-cover ln-cover-sand" style="width: 62px; height: 86px; border-radius: 6px; font-size: 7.5px; text-align: center;">Д. Э. КНУТ<br>ТОМ 2</div>
+                          <div>
+                            <b style="display: block; font-size: 11px; line-height: 1.25; color: #fff;">Искусство программирования</b>
+                            <span style="display: block; font-size: 8px; color: #818cf8; margin: 3px 0;">Дональд Кнут</span>
+                            <small style="display: block; font-size: 6.5px; color: #a1a1aa; line-height: 1.4;">Litres · 2018 · 834 стр.<br>ISBN: 9785041399214</small>
+                          </div>
+                        </div>
+
+                        <div style="background: #1c1d24; border-radius: 11px; padding: 8px; margin-bottom: 8px;">
+                          <div style="font-size: 7.5px; font-weight: 700; color: #e4e4e7; margin-bottom: 6px;">Рейтинги на площадках</div>
+                          <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; text-align: center;">
+                            <div style="background: #3730a3; padding: 5px 2px; border-radius: 7px;"><small style="display:block; font-size: 6px; color: #c7d2fe;">Google Books</small><b style="font-size: 7px; color: #fff;">Нет оценок</b></div>
+                            <div style="background: #27272a; padding: 5px 2px; border-radius: 7px;"><small style="display:block; font-size: 6px; color: #a1a1aa;">Open Library</small><b style="font-size: 7px; color: #d4d4d8;">Нет оценок</b></div>
+                            <div style="background: #27272a; padding: 5px 2px; border-radius: 7px;"><small style="display:block; font-size: 6px; color: #a1a1aa;">LiveLib</small><b style="font-size: 7.5px; color: #facc15;">★ 4.4 / 5</b></div>
+                          </div>
+                        </div>
+
+                        <div style="background: #27272a; border-radius: 10px; padding: 8px 10px; font-size: 7.5px; color: #e4e4e7; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center;">
+                          <span>📖 Читать (Общественное достояние)</span>
+                          <span style="color: #818cf8;">🔊</span>
+                        </div>
+
+                        <div style="background: #1c1d24; border-radius: 10px; padding: 8px 10px; font-size: 7px; color: #a1a1aa;">
+                          <b style="display: block; color: #e4e4e7; margin-bottom: 3px;">Наличие и отзывы</b>
+                          Читай-город · МДК · Буквоед · Отзовик
+                        </div>
+                      </div>
+
+                      <!-- Экран 3: Моя полка -->
+                      <div class="ln-phone-screen" data-panel="shelf" hidden style="padding-top: 10px;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 11px;">
+                          <span style="font-size: 14px; font-weight: 700; color: #f4f4f5;">Моя полка</span>
+                          <span style="font-size: 7.5px; color: #a5b4fc; font-weight: 600;">Обновить данные</span>
+                        </div>
+
+                        <div style="display: flex; align-items: center; gap: 7px; padding: 9px 11px; border: 1px solid #3f3f46; border-radius: 13px; color: #9ca3af; background: #121318; font-size: 7.5px; margin-bottom: 10px;">
+                          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                          <span>Поиск по сохранённым книгам и заметкам...</span>
+                        </div>
+
+                        <div style="display: flex; gap: 5px; margin-bottom: 11px; font-size: 6.8px; overflow: hidden; white-space: nowrap;">
+                          <span style="padding: 4px 10px; border-radius: 8px; background: #3f3f46; color: #fff; font-weight: 600;">Все</span>
+                          <span style="padding: 4px 8px; border-radius: 8px; border: 1px solid #3f3f46; color: #d4d4d8;">Буду читать</span>
+                          <span style="padding: 4px 8px; border-radius: 8px; border: 1px solid #3f3f46; color: #d4d4d8;">Читаю</span>
+                          <span style="padding: 4px 8px; border-radius: 8px; border: 1px solid #3f3f46; color: #d4d4d8;">Прочи</span>
+                        </div>
+
+                        <div class="ln-ui-book-row" style="background: #1c1d24; border-radius: 12px;">
+                          <div class="ln-cover ln-cover-violet" style="border-radius: 6px;">ВЕДЬМАК</div>
+                          <div>
+                            <b style="color: #fff;">Мифология «Ведьмака»</b>
+                            <small style="color: #a1a1aa;">Виктор Кашкевич</small>
+                            <span style="display: inline-block; margin-top: 5px; padding: 2px 8px; border-radius: 6px; border: 1px solid #52525b; font-size: 6.5px; color: #e4e4e7;">Читаю ▾</span>
+                          </div>
+                        </div>
+
+                        <div class="ln-ui-book-row" style="background: #1c1d24; border-radius: 12px;">
+                          <div class="ln-cover ln-cover-blue" style="border-radius: 6px;">РУСЬ<br>ВИЗАНТИЯ</div>
+                          <div>
+                            <b style="color: #fff;">Византия, Болгария, Древняя Русь</b>
+                            <small style="color: #a1a1aa;">Г. Г. Литаврин</small>
+                            <span style="display: inline-block; margin-top: 5px; padding: 2px 8px; border-radius: 6px; border: 1px solid #52525b; font-size: 6.5px; color: #e4e4e7;">Заметка сохранена</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- Экран 4: Встроенная читалка (полноэкранная, без нижней панели навигации) -->
+                      <div class="ln-phone-screen" data-panel="reader" hidden style="padding-top: 10px; padding-bottom: 22px; min-height: 510px; display: flex; flex-direction: column;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+                          <span style="font-size: 11px; font-weight: 600; color: #f4f4f5;">← &nbsp;Мифол...</span>
+                          <span style="display: inline-flex; align-items: center; gap: 8px; font-size: 9px; font-weight: 600; color: #f4f4f5;">
+                            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+                            <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+                            <span>A−</span>
+                            <span>A+</span>
+                          </span>
+                        </div>
+
+                        <p style="font-size: 8.5px; line-height: 1.72; color: #e4e4e7; margin: 0 0 10px;">
+                          Рецепты и заговоры совершенно однородны, и вот почему они помещены в одних и тех же рукописях. Есть также особые тетрадки, где помещены только заговоры. Такие тетрадки иногда попадаются в руки собирателей и ученых. В них — масса грамматических ошибок, местами даже потерян смысл фраз; очевидно, они (тетрадки) были очень распространены и переписывались столько раз, что под конец сами переписчики многого не понимали.
+                        </p>
+                        <p style="font-size: 8.5px; line-height: 1.72; color: #e4e4e7; margin: 0;">
+                          Больше всего сохранилось заговоров у великороссов. На севере можно встретить массу тетрадок...
+                        </p>
+
+                        <div style="margin-top: auto;">
+                          <div style="font-size: 6.5px; color: #71717a; border-top: 1px solid #27272a; padding-top: 7px; margin-bottom: 8px;">
+                            Автор: Виктор Кашкевич · Источник: Викитека / Project...
+                          </div>
+                          <div style="display: flex; justify-content: space-between; align-items: center; padding: 2px 10px; font-size: 9.5px; color: #e4e4e7;">
+                            <span>←</span>
+                            <span style="font-weight: 600;">Стр. 12 из 55</span>
+                            <span>→</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- Нижняя панель навигации с Material 3 пилюлей -->
+                      <div class="ln-phone-nav" id="ln-phone-nav" aria-hidden="true" style="background: #14151b; border-top: 1px solid #27272a; font-size: 6.5px; padding: 6px 4px; text-align: center;">
+                        <span class="ln-nav-tab is-current" data-nav="search" style="display: grid; place-items: center; gap: 2px;">
+                          <i class="ln-nav-pill"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></i>
+                          Поиск
+                        </span>
+                                                <span class="ln-nav-tab" data-nav="top" style="display: grid; place-items: center; gap: 2px;">
+                          <i class="ln-nav-pill"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg></i>
+                          Топ
+                        </span>
+                        <span class="ln-nav-tab" data-nav="new" style="display: grid; place-items: center; gap: 2px;">
+                          <i class="ln-nav-pill"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></i>
+                          Новинки
+                        </span>
+                        <span class="ln-nav-tab" data-nav="movies" style="display: grid; place-items: center; gap: 2px;">
+                          <i class="ln-nav-pill"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="2.18"/><path d="M7 2v20M17 2v20M2 12h20"/></svg></i>
+                          Фильмы
+                        </span>
+                        <span class="ln-nav-tab" data-nav="shelf" style="display: grid; place-items: center; gap: 2px;">
+                          <i class="ln-nav-pill"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg></i>
+                          Полка
+                        </span>
+                        <span class="ln-nav-tab" data-nav="about" style="display: grid; place-items: center; gap: 2px;">
+                          <i class="ln-nav-pill"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg></i>
+                          О нас
+                        </span>
+                      </div>
+                      <div class="ln-phone-home" aria-hidden="true"></div>
+                    </div>
+                  </div>
+
+                  <div class="ln-stage-caption">
+                    <span class="ln-pulse" aria-hidden="true"></span>
+                    <span>ИНТЕРАКТИВНЫЕ ЭКРАНЫ LIBNOTE</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- СЛАЙД 05: АРХИТЕКТУРА И СТЕК (СЛАЙДЕР + ВИДЕОФОН) -->
+        <div class="deck-slide" id="slide-4">
+          <section class="ln-section ln-architecture" id="architecture">
+            <video class="bg-video" autoplay loop muted playsinline>
+              <source src="bg-video-4.mp4" type="video/mp4">
+            </video>
+            <div class="ln-arch-overlay" aria-hidden="true"></div>
+
+            <div class="ln-container" style="position: relative; z-index: 2;">
+              <div class="ln-arch-header ln-reveal">
+                <div class="ln-section-heading" style="margin-bottom: 0;">
+                  <span class="ln-eyebrow">04 / ЧТО ВНУТРИ</span>
+                  <h2>Не просто удобно. <span>Продумано на уровне системы.</span></h2>
+                  <p>
+                    Современный стек Android-разработки: быстрый интерфейс на Material Design 3, локальное кэширование и защита данных без регистрации.
+                  </p>
+                </div>
+
+                <div class="ln-slider-controls" aria-label="Управление слайдами технологий">
+                  <span class="ln-slider-counter"><b id="ln-slide-current">01</b> / 04</span>
+                  <div class="ln-slider-arrows">
+                    <button type="button" class="ln-slider-btn" id="ln-slide-prev" aria-label="Предыдущий слайд">←</button>
+                    <button type="button" class="ln-slider-btn" id="ln-slide-next" aria-label="Следующий слайд">→</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="ln-arch-slider ln-reveal" id="ln-arch-slider">
+                <div class="ln-arch-track" id="ln-arch-track">
+                  <article class="ln-tech-card is-active">
+                    <div class="ln-tech-top">
+                      <span class="ln-tech-index">01 / АРХИТЕКТУРА</span>
+                      <span class="ln-tech-icon" aria-hidden="true">◈</span>
+                    </div>
+                    <h3>MVVM + Offline-First</h3>
+                    <p>
+                      Личная книжная полка, закладки, статусы чтения и конспекты хранятся локально в базе Room SQLite. Состояние сети отслеживается через ConnectivityManager — приложение мгновенно переключается в автономный режим.
+                    </p>
+                    <div class="ln-tech-tags">
+                      <span>Kotlin</span>
+                      <span>Jetpack Compose</span>
+                      <span>Material Design 3</span>
+                      <span>Room SQLite</span>
+                    </div>
+                  </article>
+
+                  <article class="ln-tech-card">
+                    <div class="ln-tech-top">
+                      <span class="ln-tech-index">02 / ПРОИЗВОДИТЕЛЬНОСТЬ</span>
+                      <span class="ln-tech-icon" aria-hidden="true">⌕</span>
+                    </div>
+                    <h3>Умный поиск и экономия трафика</h3>
+                    <p>
+                      Интеграция с Google Books API и Open Library работает через Retrofit и kotlinx.serialization. Поиск с задержкой ввода (debounce 500 мс) и локальное кэширование обложек через Coil ускоряют выдачу и берегут мобильный интернет.
+                    </p>
+                    <div class="ln-tech-tags">
+                      <span>Retrofit</span>
+                      <span>Coil</span>
+                      <span>Google Books &amp; Open Library</span>
+                    </div>
+                  </article>
+
+                  <article class="ln-tech-card">
+                    <div class="ln-tech-top">
+                      <span class="ln-tech-index">03 / БЕЗОПАСНОСТЬ КОНТЕНТА</span>
+                      <span class="ln-tech-icon" aria-hidden="true">⌁</span>
+                    </div>
+                    <h3>Локальный контроль контента (РФ)</h3>
+                    <p>
+                      В проект интегрирован серверный модуль на Python и база реестра Минюста РФ (fsem_registry.db), что позволяет автоматически отфильтровывать нежелательные материалы на уровне выдачи.
+                    </p>
+                    <div class="ln-tech-tags">
+                      <span>Python Server</span>
+                      <span>SQLite Registry</span>
+                      <span>Фильтрация выдачи</span>
+                    </div>
+                  </article>
+
+                  <article class="ln-tech-card">
+                    <div class="ln-tech-top">
+                      <span class="ln-tech-index">04 / ПРИВАТНОСТЬ</span>
+                      <span class="ln-tech-icon" aria-hidden="true">⬡</span>
+                    </div>
+                    <h3>Приватность без регистрации</h3>
+                    <p>
+                      Libnote не требует создания аккаунта, привязки почты или банковской карты. Все запросы к внешним каталогам идут по защищённому протоколу HTTPS, а ваши личные заметки не покидают смартфон.
+                    </p>
+                    <div class="ln-tech-tags">
+                      <span>Без аккаунтов и OAuth</span>
+                      <span>HTTPS</span>
+                      <span>100% локальные заметки</span>
+                    </div>
+                  </article>
+                </div>
+
+                <div class="ln-slider-dots" role="tablist">
+                  <button type="button" class="ln-dot is-active" data-slide="0" aria-label="Слайд 1"></button>
+                  <button type="button" class="ln-dot" data-slide="1" aria-label="Слайд 2"></button>
+                  <button type="button" class="ln-dot" data-slide="2" aria-label="Слайд 3"></button>
+                  <button type="button" class="ln-dot" data-slide="3" aria-label="Слайд 4"></button>
+                </div>
+              </div>
+
+              <div class="ln-stack-bar ln-reveal" aria-label="Технологический стек проекта">
+                <span class="ln-stack-label">СТЕК ПРОЕКТА:</span>
+                <div class="ln-stack-pills">
+                  <span>Kotlin</span>
+                  <span>Jetpack Compose</span>
+                  <span>Material 3</span>
+                  <span>Navigation Compose</span>
+                  <span>Room</span>
+                  <span>Retrofit</span>
+                  <span>kotlinx.serialization</span>
+                  <span>Coil</span>
+                  <span>Python</span>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- СЛАЙД 06: ЧАСТЫЕ ВОПРОСЫ (FAQ) -->
+        <div class="deck-slide" id="slide-5">
+          <section class="ln-section ln-faq" id="faq">
+            <div class="ln-container">
+              <div class="ln-faq-layout" style="margin-bottom: 0;">
+                <div class="ln-faq-intro ln-reveal">
+                  <span class="ln-eyebrow">05 / ЕСТЬ ВОПРОСЫ?</span>
+                  <h2>Всё по делу. <span>Без лишних загадок.</span></h2>
+                  <p>
+                    Коротко отвечаем на то, что важно перед установкой и первым запуском Libnote.
+                  </p>
+                  <div class="ln-faq-aside">
+                    <div class="ln-faq-aside-icon" aria-hidden="true">
+                      <img src="favicon.png" alt="">
+                    </div>
+                    <div>
+                      <strong>Libnote College Edition</strong><br>
+                      Открытый учебный проект на Kotlin &amp; Compose
+                      </div>
+                  </div>
+                </div>
+
+                <div class="ln-accordion ln-reveal">
+                  <div class="ln-faq-item is-open">
+                    <h3>
+                      <button class="ln-faq-question" type="button" aria-expanded="true">
+                        <span>Нужна ли регистрация или подписка?</span>
+                        <span class="ln-faq-toggle" aria-hidden="true"></span>
+                      </button>
+                    </h3>
+                    <div class="ln-faq-answer">
+                      <p>
+                        Нет, регистрация не нужна. Приложение работает без создания учётной записи, ввода почты и привязки карты. Личная полка, закладки и заметки сохраняются сразу на вашем устройстве в локальной базе Room.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="ln-faq-item">
+                    <h3>
+                      <button class="ln-faq-question" type="button" aria-expanded="false">
+                        <span>Работает ли приложение без интернета?</span>
+                        <span class="ln-faq-toggle" aria-hidden="true"></span>
+                      </button>
+                    </h3>
+                    <div class="ln-faq-answer" hidden>
+                      <p>
+                        Да — вся ваша «Моя полка», статусы чтения, закладки и личные конспекты к курсовым доступны 100% офлайн. Интернет нужен только для поиска новых книг по каталогам Google Books и Open Library.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="ln-faq-item">
+                    <h3>
+                      <button class="ln-faq-question" type="button" aria-expanded="false">
+                        <span>Откуда берутся книги для встроенной читалки?</span>
+                        <span class="ln-faq-toggle" aria-hidden="true"></span>
+                      </button>
+                    </h3>
+                    <div class="ln-faq-answer" hidden>
+                      <p>
+                        Встроенная читалка открывает произведения из источников общественного достояния (Викитека и Project Gutenberg). Также в приложении есть разделы «Топ», «Новинки» и «Фильмы» по книгам, рейтинги LiveLib и наличие в Читай-городе, МДК и Буквоеде.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="ln-faq-item">
+                    <h3>
+                      <button class="ln-faq-question" type="button" aria-expanded="false">
+                        <span>Как скачать и установить приложение на Android?</span>
+                        <span class="ln-faq-toggle" aria-hidden="true"></span>
+                      </button>
+                    </h3>
+                    <div class="ln-faq-answer" hidden>
+                      <p>
+                        Нажмите кнопку <a href="libnote.apk" download="libnote.apk">«Скачать APK»</a> на сайте — установочный файл загрузится прямо на ваш смартфон. Откройте его в загрузках и при необходимости разрешите установку из браузера в настройках Android 8.0+.
+                      </p>
+                    </div>
+                  </div>
+
+
+                  <div class="ln-faq-item">
+                    <h3>
+                      <button class="ln-faq-question" type="button" aria-expanded="false">
+                        <span>Где посмотреть исходный код и архитектуру проекта?</span>
+                        <span class="ln-faq-toggle" aria-hidden="true"></span>
+                      </button>
+                    </h3>
+                    <div class="ln-faq-answer" hidden>
+                      <p>
+                        Исходный код приложения на Kotlin, серверная часть на Python и документация открыты в репозитории <a href="https://github.com" target="_blank" rel="noopener noreferrer">https://github.com</a>.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- СЛАЙД 07: ФИНАЛЬНЫЙ CTA И ПОДВАЛ -->
+        <div class="deck-slide deck-slide--end" id="slide-6">
+          <div class="ln-container">
+            <div class="ln-final-cta ln-reveal">
+              <div class="ln-cta-grid" aria-hidden="true"></div>
+              <div class="ln-cta-content">
+                <span class="ln-eyebrow">ТВОЯ УЧЁБА. ТВОЯ БИБЛИОТЕКА.</span>
+                <h2>Хватит искать. <span>Пора находить.</span></h2>
+                <p>
+                  Установите Libnote на Android, соберите свою учебную полку без регистрации и держите конспекты под рукой даже без сети.
+                </p>
+                <div class="ln-cta-actions">
+                  <a class="ln-button ln-button-primary" href="libnote.apk" download="libnote.apk">
+                    <span>Скачать APK для Android</span>
+                    <span aria-hidden="true">↓</span>
+                  </a>
+                  <a class="ln-button ln-button-ghost" href="#slide-0" data-goto-slide="0">
+                    <span>В начало презентации ↑</span>
+                  </a>
+                </div>
+
+                <span class="ln-cta-caption">LIBNOTE / KOTLIN &amp; JETPACK COMPOSE / ANDROID 8.0+</span>
+              </div>
+
+            <div class="ln-cta-symbol" aria-hidden="true">
+              <i></i>
+              <b></b>
+              <img src="favicon.png" alt="Иконка приложения Libnote" class="ln-cta-logo">
+            </div>
+
+            </div>
+          </div>
+
+          <footer class="site-footer">
+            <div class="footer-container">
+            <div class="footer-top">
+              <h2 class="footer-heading">LIBNOTE — СТУДЕНЧЕСКИЙ НАВИГАТОР ЛИТЕРАТУРЫ</h2>
+            </div>
+
+                            <div class="footer-grid" style="padding-bottom: 24px; gap: 24px;">
+                <div class="footer-col">
+                  <h4>НАВИГАЦИЯ</h4>
+                  <ul>
+                    <li><a href="#slide-0" data-goto-slide="0">Главная</a></li>
+                    <li><a href="#slide-1" data-goto-slide="1">О приложении</a></li>
+                    <li><a href="#slide-3" data-goto-slide="3">Экраны интерфейса</a></li>
+                  </ul>
+                </div>
+                <div class="footer-col">
+                  <h4>ВОЗМОЖНОСТИ</h4>
+                  <ul>
+                    <li><a href="#slide-2" data-goto-slide="2">Сценарии учёбы</a></li>
+                    <li><a href="#slide-4" data-goto-slide="4">Offline-First и стек</a></li>
+                    <li><a href="#slide-5" data-goto-slide="5">Частые вопросы (FAQ)</a></li>
+                  </ul>
+                </div>
+                <div class="footer-col">
+                  <h4>СКАЧАТЬ И КОД</h4>
+                  <ul>
+                    <li><a href="https://github.com" target="_blank" rel="noopener noreferrer">Релизы APK (Android 8.0+)</a></li>
+                    <li><a href="https://github.com" target="_blank" rel="noopener noreferrer">Репозиторий GitHub</a></li>
+                  </ul>
+                </div>
+                <div class="footer-col">
+                  <h4>ЭКОСИСТЕМА</h4>
+                  <ul>
+                    <li><a href="#slide-4" data-goto-slide="4">Google Books &amp; Open Library</a></li>
+                    <li><a href="#slide-4" data-goto-slide="4">Викитека &amp; Project Gutenberg</a></li>
+                  </ul>
+                </div>
+                <div class="footer-lang" aria-label="Язык интерфейса">
+                  <span>RU</span>
+                </div>
+              </div>
+
+              <div class="footer-bottom">
+                <p class="footer-copyright">
+                  Libnote — Студенческий навигатор учебной и научной литературы. Разработано на Kotlin &amp; Jetpack Compose.<br>
+                  © 2026 Команда разработки Libnote. Все права защищены.
+                </p>
+                <div class="age-badge" aria-label="Возрастное ограничение 12+">
+                  <span class="age-num">12+</span>
+                  <span class="age-sub">EDU</span>
+                </div>
+              </div>
+            </div>
+          </footer>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <script src="js/animations.js"></script>
+  <script src="js/libnote-sections.js"></script>
+  <script src="js/presentation.js"></script>
+</body>
+</html>

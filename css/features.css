@@ -1,0 +1,109 @@
+/* =========================================================
+   СЛАЙДЫ 05–07: ТЕХНОЛОГИИ (СЛАЙДЕР), FAQ И ФИНАЛЬНЫЙ CTA
+   ========================================================= */
+
+/* Слайдер технологий с видеофоном */
+.ln-architecture { position: relative; overflow: hidden; background: #0b0d10; color: #edf5f7; }
+.ln-arch-overlay { position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(11,13,16,.84) 0%, rgba(11,13,16,.68) 50%, rgba(11,13,16,.9) 100%); pointer-events: none; }
+.ln-arch-header { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 34px; flex-wrap: wrap; }
+
+.ln-slider-controls { display: flex; align-items: center; gap: 16px; }
+.ln-slider-counter { font-size: .85rem; font-weight: 700; letter-spacing: .12em; color: #9aa8b2; }
+.ln-slider-counter b { color: var(--accent-cyan); font-size: 1.15rem; }
+.ln-slider-arrows { display: flex; gap: 8px; }
+.ln-slider-btn { width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(100,210,220,.35); background: rgba(16,24,32,.72); backdrop-filter: blur(8px); color: #edf5f7; font-size: 1.05rem; cursor: pointer; transition: background .25s, border-color .25s, transform .2s, color .25s; }
+.ln-slider-btn:hover { background: var(--accent-cyan); border-color: var(--accent-cyan); color: #071316; transform: scale(1.06); }
+
+.ln-arch-slider { position: relative; overflow: hidden; border-radius: 22px; }
+.ln-arch-track { display: flex; transition: transform .65s cubic-bezier(.22, 1, .36, 1); will-change: transform; }
+.ln-tech-card { flex: 0 0 100%; min-height: 255px; padding: clamp(24px, 3.5vw, 38px); border: 1px solid rgba(255,255,255,.14); border-radius: 22px; background: rgba(15,22,30,.72); backdrop-filter: blur(14px); opacity: .45; transform: scale(.97); transition: opacity .55s, transform .55s cubic-bezier(.22, 1, .36, 1), border-color .35s; }
+.ln-tech-card.is-active { opacity: 1; transform: scale(1); border-color: rgba(100,210,220,.38); }
+.ln-tech-top { display: flex; justify-content: space-between; align-items: center; }
+.ln-tech-index { color: var(--accent-cyan); font-size: .74rem; font-weight: 800; letter-spacing: .14em; }
+.ln-tech-icon { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; color: var(--accent-cyan); background: rgba(100,210,220,.12); border: 1px solid rgba(100,210,220,.25); font-size: 1.35rem; }
+.ln-tech-card h3 { margin: 18px 0 10px; font-size: clamp(1.35rem, 2.3vw, 1.8rem); color: #fff; }
+.ln-tech-card p { max-width: 720px; margin: 0; color: #cbd5e1; font-size: .94rem; line-height: 1.7; }
+.ln-tech-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+.ln-tech-tags span { padding: 5px 11px; border: 1px solid rgba(100,210,220,.25); border-radius: 30px; color: var(--accent-cyan); background: rgba(100,210,220,.08); font-size: .72rem; font-weight: 650; }
+
+.ln-slider-dots { display: flex; justify-content: center; gap: 8px; margin-top: 16px; }
+.ln-dot { width: 9px; height: 9px; padding: 0; border: 0; border-radius: 99px; background: rgba(255,255,255,.25); cursor: pointer; transition: width .35s, background .35s; }
+.ln-dot.is-active { width: 28px; background: var(--accent-cyan); }
+
+.ln-stack-bar { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 20px; padding: 14px 18px; border: 1px solid rgba(255,255,255,.12); border-radius: 14px; background: rgba(15,22,30,.72); backdrop-filter: blur(12px); }
+.ln-stack-label { color: var(--accent-cyan); font-size: .7rem; font-weight: 800; letter-spacing: .14em; margin-right: 4px; }
+.ln-stack-pills { display: flex; flex-wrap: wrap; gap: 7px; }
+.ln-stack-pills span { padding: 4px 10px; border-radius: 8px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); color: #e2e8f0; font-size: .74rem; font-weight: 600; }
+
+/* FAQ и финальный CTA */
+.ln-faq { background: radial-gradient(ellipse at 10% 18%, rgba(14,116,144,.12), transparent 34%), var(--bg-dark); }
+.ln-faq-layout { display: grid; grid-template-columns: .78fr 1.22fr; gap: clamp(40px, 8vw, 110px); align-items: start; }
+.ln-faq-aside { display: flex; align-items: center; gap: 13px; margin-top: 36px; color: #91a1aa; font-size: .78rem; line-height: 1.5; }
+.ln-faq-aside-icon { display: grid; place-items: center; width: 42px; height: 42px; border: 1px solid rgba(100,210,220,.45); border-radius: 13px; color: var(--accent-cyan); font-size: 1.3rem; font-weight: 900; }
+
+.ln-accordion { border-top: 1px solid rgba(148,163,184,.18); }
+.ln-faq-item { border-bottom: 1px solid rgba(148,163,184,.18); }
+.ln-faq-question { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 18px 2px; border: 0; color: #e5edf0; background: transparent; text-align: left; font: inherit; font-size: .96rem; font-weight: 650; cursor: pointer; }
+.ln-faq-question:hover > span:first-child, .ln-faq-item.is-open .ln-faq-question > span:first-child { color: var(--accent-cyan); }
+.ln-faq-toggle { position: relative; width: 24px; height: 24px; flex: 0 0 auto; border: 1px solid #42535d; border-radius: 50%; transition: transform .3s, border-color .3s; }
+.ln-faq-toggle::before, .ln-faq-toggle::after { content: ""; position: absolute; top: 10.5px; left: 6.5px; width: 9px; height: 1px; background: #b6c7ce; }
+.ln-faq-toggle::after { transform: rotate(90deg); transition: transform .25s; }
+.ln-faq-item.is-open .ln-faq-toggle { border-color: var(--accent-cyan); transform: rotate(180deg); }
+.ln-faq-item.is-open .ln-faq-toggle::after { transform: rotate(0); }
+.ln-faq-answer[hidden] { display: none; }
+.ln-faq-answer p { max-width: 650px; margin: 0 36px 18px 2px; color: #99aab3; font-size: .86rem; line-height: 1.75; }
+.ln-faq-answer a { color: var(--accent-cyan); text-decoration: underline; text-underline-offset: 3px; }
+
+.ln-final-cta { min-height: 320px; position: relative; overflow: hidden; display: flex; align-items: center; padding: clamp(28px, 5vw, 56px); border: 1px solid rgba(100,210,220,.27); border-radius: 25px; background: linear-gradient(110deg, #14252d 0%, #0d171e 57%, #10242c 100%); }
+.ln-cta-grid { position: absolute; inset: 0; opacity: .14; background-image: linear-gradient(rgba(100,210,220,.2) 1px, transparent 1px), linear-gradient(90deg, rgba(100,210,220,.2) 1px, transparent 1px); background-size: 42px 42px; mask-image: linear-gradient(90deg, black, transparent 85%); }
+.ln-cta-content { position: relative; z-index: 1; max-width: 650px; }
+.ln-final-cta p { max-width: 480px; color: #a7b8c0; font-size: .94rem; line-height: 1.7; }
+.ln-cta-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+.ln-button { min-height: 46px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 0 18px; border: 1px solid transparent; border-radius: 8px; text-decoration: none; font-size: .82rem; font-weight: 750; transition: transform .25s, background .25s; }
+.ln-button:hover { transform: translateY(-2px); }
+.ln-button-primary { color: #071316 !important; background: var(--accent-cyan); }
+.ln-button-ghost { border-color: rgba(190,213,220,.3); color: #d4e2e7 !important; background: rgba(255,255,255,.025); }
+.ln-cta-caption { display: block; margin-top: 26px; color: #68818c; font-size: .62rem; letter-spacing: .17em; }
+.ln-cta-symbol {
+  position: absolute;
+  right: 8%;
+  top: 50%;
+  width: 210px;
+  height: 210px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid rgba(100, 210, 220, 0.35);
+  transform: translateY(-50%);
+  box-shadow:
+    0 0 0 18px rgba(100, 210, 220, 0.04),
+    0 0 0 38px rgba(100, 210, 220, 0.02),
+    0 20px 50px rgba(0, 0, 0, 0.5);
+}
+
+.ln-cta-logo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.12);
+  display: block;
+}
+
+
+/* Иконка в левой колонке FAQ */
+.ln-faq-aside-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(100, 210, 220, 0.35);
+  background: #101820;
+  flex: 0 0 auto;
+}
+
+.ln-faq-aside-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}

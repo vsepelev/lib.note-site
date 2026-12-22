@@ -1,0 +1,314 @@
+/* =========================================================
+   ПОЛНОЭКРАННАЯ ПРЕЗЕНТАЦИЯ (FULLPAGE SLIDES)
+   ========================================================= */
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--bg-dark);
+}
+
+/* Контейнер всех слайдов */
+.deck-viewport {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+
+.deck-track {
+  width: 100%;
+  height: 100%;
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+/* Каждый слайд занимает ровно 1 экран */
+.deck-slide {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(100, 210, 220, 0.3) transparent;
+}
+
+.navbar {
+  padding-right: 76px !important;
+}
+
+/* Центрируем слайды с FAQ и финальным экраном, а слайдер технологий оставляем сверху */
+.deck-slide > section {
+  min-height: 100%;
+  padding-top: 92px !important;
+  padding-bottom: 36px !important;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.deck-slide .ln-architecture,
+.deck-slide .ln-showcase {
+  justify-content: flex-start;
+}
+
+.deck-slide .academy-section {
+  justify-content: space-between;
+  padding-bottom: 0 !important;
+}
+
+
+.deck-slide .academy-section {
+  min-height: 100% !important;
+  padding-top: 90px !important;
+  padding-bottom: 0 !important;
+  justify-content: space-between;
+}
+
+/* Финальный слайд с CTA и футером */
+.deck-slide--end {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: radial-gradient(ellipse at 20% 20%, rgba(14, 116, 144, 0.16), transparent 45%), #080d13;
+  padding-top: 96px;
+}
+
+.deck-slide--end .ln-final-cta {
+  min-height: 330px;
+  margin-bottom: 24px;
+}
+
+.deck-slide--end .site-footer {
+  padding: 36px 48px 28px;
+}
+
+.deck-slide--end .footer-top {
+  padding-bottom: 24px;
+}
+
+.deck-slide--end .footer-grid {
+  padding-bottom: 28px;
+}
+
+/* Боковая панель навигации по слайдам (справа) */
+.deck-nav {
+  position: fixed;
+  right: 22px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 120;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.deck-counter {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+  font-variant-numeric: tabular-nums;
+}
+
+.deck-counter b {
+  color: var(--accent-cyan);
+  font-size: 14px;
+}
+
+.deck-dots {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: flex-end;
+}
+
+.deck-dot {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: transparent;
+  border: 0;
+  padding: 2px 0;
+  cursor: pointer;
+  color: transparent;
+  outline: none !important;
+  transition: color 0.25s ease;
+}
+
+.deck-dot:focus,
+.deck-dot:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+.deck-dot-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(244, 251, 250, 0.9);
+  background: rgba(8, 13, 19, 0.85);
+  border: 1px solid rgba(100, 210, 220, 0.25);
+  padding: 4px 9px;
+  border-radius: 6px;
+  opacity: 0;
+  transform: translateX(8px);
+  pointer-events: none;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+  white-space: nowrap;
+}
+
+/* Появляется при наведении или на 2 секунды при смене слайда (класс .show-hint) */
+.deck-dot:hover .deck-dot-label,
+.deck-dot.show-hint .deck-dot-label {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+
+.deck-dot-circle {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.28);
+  border: 1px solid transparent;
+  transition: transform 0.25s ease, background 0.25s ease, height 0.25s ease, border-radius 0.25s ease;
+}
+
+.deck-dot:hover .deck-dot-circle {
+  background: rgba(100, 210, 220, 0.7);
+}
+
+.deck-dot.is-active .deck-dot-circle {
+  height: 24px;
+  border-radius: 99px;
+  background: var(--accent-cyan);
+  box-shadow: 0 0 12px rgba(100, 210, 220, 0.5);
+}
+
+/* Кнопки стрелок в правом нижнем углу презентации */
+.deck-arrows {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 120;
+  display: flex;
+  gap: 8px;
+}
+
+.deck-arrow-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(100, 210, 220, 0.35);
+  background: rgba(8, 13, 19, 0.8);
+  backdrop-filter: blur(8px);
+  color: var(--text-white);
+  font-size: 14px;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: background 0.2s, border-color 0.2s, color 0.2s, transform 0.2s;
+}
+
+.deck-arrow-btn:hover:not(:disabled) {
+  background: var(--accent-cyan);
+  border-color: var(--accent-cyan);
+  color: #071316;
+  transform: translateY(-2px);
+}
+
+.deck-arrow-btn:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+@media (max-width: 900px) {
+  .deck-dot-label {
+    display: none;
+  }
+  .deck-nav {
+    right: 12px;
+  }
+  .deck-arrows {
+    right: 12px;
+    bottom: 14px;
+  }
+}
+
+/* =========================================================
+   МОБИЛЬНАЯ АДАПТАЦИЯ ПРЕЗЕНТАЦИИ (ТЕЛЕФОНЫ И ПЛАНШЕТЫ)
+   ========================================================= */
+
+@media (max-width: 680px) {
+  .navbar {
+    padding: 12px 16px !important;
+  }
+
+  .logo-sub {
+    display: none;
+  }
+
+  /* Делаем точки слайдов компактнее на узком экране */
+  .deck-nav {
+    right: 6px;
+    gap: 6px;
+  }
+
+  .deck-counter {
+    display: none;
+  }
+
+  .deck-dot-circle {
+    width: 7px;
+    height: 7px;
+  }
+
+  .deck-dot.is-active .deck-dot-circle {
+    height: 18px;
+  }
+
+  .deck-arrows {
+    right: 10px;
+    bottom: 10px;
+    gap: 6px;
+  }
+
+  .deck-arrow-btn {
+    width: 34px;
+    height: 34px;
+    font-size: 12px;
+  }
+
+  /* Горизонтальная прокрутка кнопок режимов маскота на телефоне */
+  .academy-bar-inner {
+    overflow-x: auto;
+    justify-content: flex-start;
+    padding: 10px 16px;
+    gap: 12px;
+    scrollbar-width: none;
+  }
+
+  .academy-bar-inner::-webkit-scrollbar {
+    display: none;
+  }
+
+  .role-item {
+    flex: 0 0 auto;
+    font-size: 11px;
+  }
+
+  .deck-slide--end {
+    padding-top: 76px;
+  }
+
+  .deck-slide--end .site-footer {
+    padding: 28px 18px 56px;
+  }
+}
