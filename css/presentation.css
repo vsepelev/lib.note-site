@@ -243,72 +243,247 @@ html, body {
 }
 
 /* =========================================================
-   МОБИЛЬНАЯ АДАПТАЦИЯ ПРЕЗЕНТАЦИИ (ТЕЛЕФОНЫ И ПЛАНШЕТЫ)
+   ПОЛНАЯ МОБИЛЬНАЯ АДАПТАЦИЯ ПРЕЗЕНТАЦИИ (СМАРТФОНЫ И ПЛАНШЕТЫ)
    ========================================================= */
 
-@media (max-width: 680px) {
+@media (max-width: 768px) {
+  /* 1. Компактная шапка */
   .navbar {
-    padding: 12px 16px !important;
+    padding: 10px 14px !important;
+  }
+
+  .logo-main {
+    font-size: 16px !important;
   }
 
   .logo-sub {
-    display: none;
+    display: none !important;
   }
 
-  /* Делаем точки слайдов компактнее на узком экране */
+  .nav-github {
+    padding: 8px 14px !important;
+    font-size: 10px !important;
+    white-space: nowrap;
+  }
+
+  /* 2. Скрываем лишние десктопные элементы навигации (на телефоне работает свайп) */
+  .deck-counter,
+  .deck-dot-label,
+  .deck-arrows {
+    display: none !important;
+  }
+
   .deck-nav {
     right: 6px;
     gap: 6px;
   }
 
-  .deck-counter {
-    display: none;
-  }
-
   .deck-dot-circle {
-    width: 7px;
-    height: 7px;
+    width: 6px;
+    height: 6px;
   }
 
   .deck-dot.is-active .deck-dot-circle {
-    height: 18px;
+    height: 16px;
   }
 
-  .deck-arrows {
-    right: 10px;
-    bottom: 10px;
-    gap: 6px;
+  /* 3. Общие отступы слайдов */
+  .deck-slide > section {
+    padding-top: 72px !important;
+    padding-bottom: 24px !important;
+    padding-left: 16px !important;
+    padding-right: 22px !important;
+    justify-content: flex-start !important;
   }
 
-  .deck-arrow-btn {
-    width: 34px;
-    height: 34px;
-    font-size: 12px;
+  /* 4. Слайд 01 (Hero): убираем наложение текста внизу */
+  .hero-container {
+    padding: 0 !important;
+    gap: 16px !important;
   }
 
-  /* Горизонтальная прокрутка кнопок режимов маскота на телефоне */
+  .hero-title {
+    font-size: 2rem !important;
+    line-height: 1.08 !important;
+  }
+
+  .hero-subtitle {
+    font-size: 0.85rem !important;
+    line-height: 1.5 !important;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    gap: 10px !important;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+    text-align: center;
+    padding: 13px 16px !important;
+  }
+
+  .hero-meta {
+    position: static !important;
+    margin-top: 10px !important;
+    font-size: 11px !important;
+    line-height: 1.5;
+  }
+
+  .hero-bottom-caption {
+    display: none !important;
+  }
+
+  /* 5. Слайд 03 (Маскот): умещаем текст, маскота и 4 кнопки на один экран */
+  .deck-slide .academy-section {
+    padding-top: 68px !important;
+    padding-bottom: 0 !important;
+    justify-content: space-between !important;
+  }
+
+  .academy-container {
+    flex-direction: column !important;
+    align-items: center !important;
+    text-align: center;
+    padding: 0 16px !important;
+    gap: 10px !important;
+  }
+
+  .academy-title {
+    font-size: 1.45rem !important;
+    margin: 6px 0 !important;
+  }
+
+  .academy-subtitle {
+    font-size: 0.72rem !important;
+    margin-bottom: 6px !important;
+  }
+
+  .academy-desc {
+    font-size: 0.8rem !important;
+    line-height: 1.45 !important;
+    max-width: 100% !important;
+  }
+
+  #mascot-canvas {
+    max-width: 165px !important;
+    max-height: 165px !important;
+  }
+
   .academy-bar-inner {
-    overflow-x: auto;
-    justify-content: flex-start;
-    padding: 10px 16px;
-    gap: 12px;
-    scrollbar-width: none;
-  }
-
-  .academy-bar-inner::-webkit-scrollbar {
-    display: none;
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 8px !important;
+    padding: 12px 14px 20px !important;
   }
 
   .role-item {
-    flex: 0 0 auto;
-    font-size: 11px;
+    padding: 8px 10px !important;
+    font-size: 10px !important;
+    justify-content: flex-start !important;
   }
 
+  /* 6. Слайд 04 (Экран телефона): компактные табы + видимый телефон */
+  .ln-container {
+    width: calc(100% - 24px) !important;
+  }
+
+  .ln-showcase-layout {
+    grid-template-columns: 1fr !important;
+    gap: 16px !important;
+  }
+
+  .ln-screen-tabs {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 6px !important;
+  }
+
+  .ln-screen-tab {
+    padding: 10px !important;
+    gap: 8px !important;
+  }
+
+  .ln-screen-tab small {
+    display: none !important;
+  }
+
+  .ln-screen-tab strong {
+    font-size: 0.78rem !important;
+  }
+
+  .ln-screen-description {
+    margin-top: 12px !important;
+    padding-top: 10px !important;
+  }
+
+  .ln-phone-stage {
+    min-height: 510px !important;
+    padding-bottom: 24px !important;
+  }
+
+  .ln-phone {
+    transform: scale(0.84) rotate(0deg) !important;
+    transform-origin: top center;
+  }
+
+  /* 7. Слайд 06 (FAQ): строго 1 колонка во всю ширину */
+  .ln-faq-layout {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 20px !important;
+  }
+
+  .ln-faq-intro h2 {
+    font-size: 1.9rem !important;
+  }
+
+  .ln-faq-aside {
+    display: none !important;
+  }
+
+  .ln-faq-question {
+    font-size: 0.88rem !important;
+    padding: 14px 0 !important;
+  }
+
+  .ln-faq-answer p {
+    margin-right: 0 !important;
+    font-size: 0.82rem !important;
+  }
+
+  /* 8. Слайд 07 (Финальный CTA): убираем перекрытие текста круглой иконкой */
   .deck-slide--end {
-    padding-top: 76px;
+    padding-top: 72px !important;
+  }
+
+  .ln-final-cta {
+    padding: 24px 20px !important;
+    min-height: auto !important;
+  }
+
+  .ln-cta-symbol {
+    display: none !important;
+  }
+
+  .ln-final-cta h2 {
+    font-size: 1.95rem !important;
+  }
+
+  .ln-cta-actions {
+    flex-direction: column !important;
+    width: 100%;
+  }
+
+  .ln-button {
+    width: 100% !important;
   }
 
   .deck-slide--end .site-footer {
-    padding: 28px 18px 56px;
+    padding: 24px 18px 36px !important;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 16px !important;
   }
 }
