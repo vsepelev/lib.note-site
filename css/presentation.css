@@ -1,253 +1,91 @@
 /* =========================================================
-   ПОЛНОЭКРАННАЯ ПРЕЗЕНТАЦИЯ (FULLPAGE SLIDES)
+   ПЛАВНЫЙ ЛЕНДИНГ И СБАЛАНСИРОВАННАЯ АДАПТАЦИЯ (ПК + ТЕЛЕФОН)
    ========================================================= */
 
-html, body {
-  height: 100%;
-  overflow: hidden;
+html {
+  height: auto !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  scroll-behavior: smooth !important;
+}
+
+body {
+  height: auto !important;
+  overflow: visible !important;
   background-color: var(--bg-dark);
 }
 
-/* Контейнер всех слайдов */
-.deck-viewport {
-  position: relative;
-  width: 100%;
-  height: 100vh;
-  height: 100svh;
-  overflow: hidden;
-}
-
-.deck-track {
-  width: 100%;
-  height: 100%;
-  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: transform;
-}
-
-/* Каждый слайд занимает ровно 1 экран */
+/* Возвращаем обычный поток страницы вместо слайдов */
+.deck-viewport,
+.deck-track,
 .deck-slide {
-  position: relative;
-  width: 100%;
-  height: 100vh;
-  height: 100svh;
-  overflow-y: auto;
-  overflow-x: hidden;
-  scrollbar-width: thin;
-  scrollbar-color: rgba(100, 210, 220, 0.3) transparent;
+  position: relative !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+  overflow: visible !important;
+  transform: none !important;
 }
 
-.navbar {
-    display: none !important;
+/* Скрываем боковые точки и стрелки презентации */
+.deck-nav,
+.deck-arrows {
+  display: none !important;
 }
 
-/* Центрируем слайды с FAQ и финальным экраном, а слайдер технологий оставляем сверху */
+/* Сбалансированные отступы секций на ПК (без лишних пустот) */
 .deck-slide > section {
-  min-height: 100%;
-  padding-top: 92px !important;
-  padding-bottom: 36px !important;
+  min-height: auto !important;
+  padding-top: clamp(76px, 8vw, 112px) !important;
+  padding-bottom: clamp(76px, 8vw, 112px) !important;
+}
+
+.deck-slide .hero {
+  min-height: 100svh !important;
+  padding-top: 96px !important;
+  padding-bottom: 48px !important;
   display: flex;
   flex-direction: column;
   justify-content: center;
 }
 
-.deck-slide .ln-architecture,
-.deck-slide .ln-showcase {
-  justify-content: flex-start;
+.hero-bottom-caption {
+  position: static !important;
+  margin-top: 28px !important;
+  max-width: 640px;
 }
 
 .deck-slide .academy-section {
-  justify-content: space-between;
+  min-height: auto !important;
+  padding-top: clamp(76px, 8vw, 108px) !important;
   padding-bottom: 0 !important;
 }
 
-
-.deck-slide .academy-section {
-  min-height: 100% !important;
-  padding-top: 90px !important;
-  padding-bottom: 0 !important;
-  justify-content: space-between;
+.academy-container {
+  align-items: center !important;
+  padding-bottom: 44px !important;
 }
 
-/* Финальный слайд с CTA и футером */
+.academy-text {
+  padding-bottom: 0 !important;
+}
+
+/* Финальный блок CTA перед подвалом */
 .deck-slide--end {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
+  padding-top: clamp(64px, 7vw, 96px) !important;
   background: radial-gradient(ellipse at 20% 20%, rgba(14, 116, 144, 0.16), transparent 45%), #080d13;
-  padding-top: 96px;
 }
 
 .deck-slide--end .ln-final-cta {
-  min-height: 330px;
-  margin-bottom: 24px;
-}
-
-.deck-slide--end .site-footer {
-  padding: 36px 48px 28px;
-}
-
-.deck-slide--end .footer-top {
-  padding-bottom: 24px;
-}
-
-.deck-slide--end .footer-grid {
-  padding-bottom: 28px;
-}
-
-/* Боковая панель навигации по слайдам (справа) */
-.deck-nav {
-  position: fixed;
-  right: 22px;
-  top: 50%;
-  transform: translateY(-50%);
-  z-index: 120;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 12px;
-}
-
-.deck-counter {
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 0.16em;
-  color: var(--text-muted);
-  margin-bottom: 4px;
-  font-variant-numeric: tabular-nums;
-}
-
-.deck-counter b {
-  color: var(--accent-cyan);
-  font-size: 14px;
-}
-
-.deck-dots {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  align-items: flex-end;
-}
-
-.deck-dot {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  background: transparent;
-  border: 0;
-  padding: 2px 0;
-  cursor: pointer;
-  color: transparent;
-  outline: none !important;
-  transition: color 0.25s ease;
-}
-
-.deck-dot:focus,
-.deck-dot:focus-visible {
-  outline: none !important;
-  box-shadow: none !important;
-}
-
-.deck-dot-label {
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: rgba(244, 251, 250, 0.9);
-  background: rgba(8, 13, 19, 0.85);
-  border: 1px solid rgba(100, 210, 220, 0.25);
-  padding: 4px 9px;
-  border-radius: 6px;
-  opacity: 0;
-  transform: translateX(8px);
-  pointer-events: none;
-  transition: opacity 0.35s ease, transform 0.35s ease;
-  white-space: nowrap;
-}
-
-/* Появляется при наведении или на 2 секунды при смене слайда (класс .show-hint) */
-.deck-dot:hover .deck-dot-label,
-.deck-dot.show-hint .deck-dot-label {
-  opacity: 1;
-  transform: translateX(0);
-}
-
-
-.deck-dot-circle {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.28);
-  border: 1px solid transparent;
-  transition: transform 0.25s ease, background 0.25s ease, height 0.25s ease, border-radius 0.25s ease;
-}
-
-.deck-dot:hover .deck-dot-circle {
-  background: rgba(100, 210, 220, 0.7);
-}
-
-.deck-dot.is-active .deck-dot-circle {
-  height: 24px;
-  border-radius: 99px;
-  background: var(--accent-cyan);
-  box-shadow: 0 0 12px rgba(100, 210, 220, 0.5);
-}
-
-/* Кнопки стрелок в правом нижнем углу презентации */
-.deck-arrows {
-  position: fixed;
-  right: 22px;
-  bottom: 22px;
-  z-index: 120;
-  display: flex;
-  gap: 8px;
-}
-
-.deck-arrow-btn {
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  border: 1px solid rgba(100, 210, 220, 0.35);
-  background: rgba(8, 13, 19, 0.8);
-  backdrop-filter: blur(8px);
-  color: var(--text-white);
-  font-size: 14px;
-  cursor: pointer;
-  display: grid;
-  place-items: center;
-  transition: background 0.2s, border-color 0.2s, color 0.2s, transform 0.2s;
-}
-
-.deck-arrow-btn:hover:not(:disabled) {
-  background: var(--accent-cyan);
-  border-color: var(--accent-cyan);
-  color: #071316;
-  transform: translateY(-2px);
-}
-
-.deck-arrow-btn:disabled {
-  opacity: 0.3;
-  cursor: default;
-}
-
-@media (max-width: 900px) {
-  .deck-dot-label {
-    display: none;
-  }
-  .deck-nav {
-    right: 12px;
-  }
-  .deck-arrows {
-    right: 12px;
-    bottom: 14px;
-  }
+  margin-bottom: clamp(64px, 7vw, 96px) !important;
 }
 
 /* =========================================================
-   ПОЛНАЯ АДАПТАЦИЯ ПОД ТЕЛЕФОНЫ (ПОРТРЕТ И ПЕРЕВОРОТ ЭКРАНА)
+   АДАПТАЦИЯ ПОД ТЕЛЕФОНЫ (ПОРТРЕТ ДО 960px)
    ========================================================= */
 
 @media (max-width: 960px) {
-  /* 1. Шапка: убираем верхнюю кнопку «Скачать APK» полностью, оставляем только логотип */
+  /* Убираем кнопку скачивания из шапки на телефонах, оставляем только логотип */
   .navbar {
     height: 58px !important;
     padding: 0 20px !important;
@@ -260,49 +98,34 @@ html, body {
 
   .logo-sub,
   .nav-links,
-  .nav-github,
-  .deck-counter,
-  .deck-dot-label,
-  .deck-arrows {
+  .nav-github {
     display: none !important;
   }
 
-  .deck-nav {
-    right: 6px !important;
-    gap: 6px !important;
-  }
-
-  .deck-dot-circle {
-    width: 6px !important;
-    height: 6px !important;
-  }
-
-  .deck-dot.is-active .deck-dot-circle {
-    height: 16px !important;
-  }
-
-  /* 2. Общие отступы секций */
   .deck-slide > section {
-    padding: 72px 22px 28px 16px !important;
-    justify-content: flex-start !important;
+    padding: 64px 18px !important;
   }
 
-  /* 3. Слайд 01 (Hero) */
+  /* 1. Первый экран (Hero) */
+  .deck-slide .hero {
+    min-height: 100svh !important;
+    padding: 82px 18px 36px !important;
+  }
+
   .hero-container {
     padding: 0 !important;
-    justify-content: center !important;
   }
 
   .hero-title {
-    font-size: clamp(28px, 8vw, 42px) !important;
-    margin-bottom: 14px !important;
+    font-size: clamp(30px, 8.5vw, 44px) !important;
+    margin-bottom: 16px !important;
   }
 
   .hero-subtitle {
-    font-size: 11.5px !important;
-    line-height: 1.55 !important;
+    font-size: 12px !important;
+    line-height: 1.6 !important;
     letter-spacing: 0.1em !important;
-    margin-bottom: 22px !important;
+    margin-bottom: 24px !important;
   }
 
   .hero-actions {
@@ -310,45 +133,46 @@ html, body {
     flex-direction: column !important;
     max-width: 100% !important;
     gap: 10px !important;
-    margin-bottom: 16px !important;
+    margin-bottom: 18px !important;
   }
 
   .hero-actions .btn {
     width: 100% !important;
-    height: 46px !important;
-    font-size: 11px !important;
+    height: 48px !important;
+    font-size: 11.5px !important;
   }
 
   .hero-meta {
     position: static !important;
-    font-size: 11px !important;
+    font-size: 11.5px !important;
     gap: 8px !important;
   }
 
   .hero-bottom-caption {
-    display: none !important;
+    margin-top: 18px !important;
+    font-size: 12.5px !important;
+    line-height: 1.55 !important;
   }
 
-  /* 4. Слайд 02 (Статистика) */
+  /* 2. О приложении и статистика */
   .about-container {
     grid-template-columns: 1fr !important;
-    gap: 24px !important;
+    gap: 28px !important;
   }
 
   .stats-grid {
     grid-template-columns: 1fr 1fr !important;
-    gap: 10px !important;
+    gap: 12px !important;
   }
 
   .stat-item {
     min-height: auto !important;
-    padding: 16px 14px !important;
+    padding: 18px 14px !important;
   }
 
-  /* 5. Слайд 03 (Маскот): обнуляем боковые отступы секции, чтобы белая панель шла до краёв экрана */
+  /* 3. Секция с маскотом: белая карточка ровно до краёв экрана */
   .deck-slide .academy-section {
-    padding: 68px 0 0 0 !important;
-    justify-content: space-between !important;
+    padding: 64px 0 0 0 !important;
     width: 100% !important;
   }
 
@@ -357,34 +181,29 @@ html, body {
     flex-direction: column !important;
     align-items: center !important;
     text-align: center !important;
-    padding: 0 22px 0 16px !important;
-    gap: 8px !important;
-    margin: auto 0 !important;
-  }
-
-  .academy-text {
-    padding-bottom: 0 !important;
+    padding: 0 18px 24px !important;
+    gap: 16px !important;
   }
 
   .academy-title {
-    font-size: 23px !important;
-    margin-bottom: 6px !important;
-  }
-
-  .academy-subtitle {
-    font-size: 10px !important;
-    line-height: 1.4 !important;
+    font-size: 26px !important;
     margin-bottom: 8px !important;
   }
 
+  .academy-subtitle {
+    font-size: 10.5px !important;
+    line-height: 1.45 !important;
+    margin-bottom: 10px !important;
+  }
+
   .academy-desc {
-    font-size: 12.5px !important;
-    line-height: 1.5 !important;
+    font-size: 13.5px !important;
+    line-height: 1.6 !important;
   }
 
   .academy-mascot canvas {
-    height: 165px !important;
-    margin-bottom: -6px !important;
+    height: 195px !important;
+    margin-bottom: -4px !important;
   }
 
   .academy-diagonal {
@@ -394,27 +213,26 @@ html, body {
   .academy-bar {
     width: 100% !important;
     margin: 0 !important;
-    padding: 16px 14px 22px !important;
-    border-radius: 20px 20px 0 0 !important;
+    padding: 18px 16px 24px !important;
+    border-radius: 22px 22px 0 0 !important;
   }
 
   .academy-bar-inner {
     display: grid !important;
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 8px !important;
+    gap: 10px !important;
     width: 100% !important;
   }
 
   button.role-item {
     width: 100% !important;
-    padding: 8px 10px !important;
-    font-size: 9.5px !important;
+    padding: 10px 12px !important;
+    font-size: 10px !important;
     letter-spacing: 0.04em !important;
     justify-content: flex-start !important;
     text-align: left !important;
     gap: 8px !important;
     border-radius: 14px !important;
-    overflow: hidden;
   }
 
   button.role-item span:last-child {
@@ -423,29 +241,29 @@ html, body {
   }
 
   .role-badge {
-    width: 24px !important;
-    height: 24px !important;
+    width: 26px !important;
+    height: 26px !important;
     flex: 0 0 auto !important;
   }
 
-  /* 6. Слайд 04 (Экран телефона) */
+  /* 4. Экран телефона */
   .ln-container {
-    width: calc(100% - 28px) !important;
+    width: calc(100% - 32px) !important;
   }
 
   .ln-showcase-layout {
     display: flex !important;
     flex-direction: column !important;
-    gap: 14px !important;
+    gap: 24px !important;
   }
 
   .ln-screen-tabs {
     grid-template-columns: 1fr 1fr !important;
-    gap: 6px !important;
+    gap: 8px !important;
   }
 
   .ln-screen-tab {
-    padding: 9px 10px !important;
+    padding: 11px 12px !important;
     gap: 8px !important;
   }
 
@@ -454,39 +272,24 @@ html, body {
   }
 
   .ln-screen-tab strong {
-    font-size: 12px !important;
-  }
-
-  .ln-screen-description {
-    margin-top: 12px !important;
-    padding: 10px 0 0 14px !important;
-  }
-
-  .ln-screen-description h3 {
-    font-size: 16px !important;
-    margin: 6px 0 !important;
-  }
-
-  .ln-screen-description p {
     font-size: 12.5px !important;
-    line-height: 1.5 !important;
   }
 
   .ln-phone-stage {
-    min-height: 495px !important;
-    padding-bottom: 16px !important;
+    min-height: 530px !important;
+    padding-bottom: 24px !important;
   }
 
   .ln-phone {
-    transform: scale(0.82) rotate(0deg) !important;
+    transform: scale(0.88) rotate(0deg) !important;
     transform-origin: top center !important;
   }
 
-  /* 7. Слайд 06 (FAQ) */
+  /* 5. FAQ в 1 колонку */
   .ln-faq-layout {
     display: flex !important;
     flex-direction: column !important;
-    gap: 18px !important;
+    gap: 24px !important;
   }
 
   .ln-faq-intro {
@@ -494,8 +297,7 @@ html, body {
   }
 
   .ln-faq-intro h2 {
-    font-size: 28px !important;
-    margin: 10px 0 !important;
+    font-size: 30px !important;
   }
 
   .ln-faq-aside {
@@ -503,24 +305,24 @@ html, body {
   }
 
   .ln-faq-question {
-    font-size: 14px !important;
-    padding: 14px 0 !important;
+    font-size: 14.5px !important;
+    padding: 16px 0 !important;
   }
 
   .ln-faq-answer p {
-    margin: 0 0 14px !important;
-    font-size: 13px !important;
-    line-height: 1.55 !important;
+    margin: 0 0 16px !important;
+    font-size: 13.5px !important;
   }
 
-  /* 8. Слайд 07 (Финал и подвал) */
+  /* 6. Финальный CTA и подвал */
   .deck-slide--end {
-    padding-top: 72px !important;
+    padding-top: 48px !important;
   }
 
   .ln-final-cta {
-    padding: 24px 18px !important;
+    padding: 28px 20px !important;
     min-height: auto !important;
+    margin-bottom: 48px !important;
   }
 
   .ln-cta-symbol {
@@ -528,7 +330,7 @@ html, body {
   }
 
   .ln-final-cta h2 {
-    font-size: 28px !important;
+    font-size: 30px !important;
   }
 
   .ln-cta-actions {
@@ -540,104 +342,60 @@ html, body {
     width: 100% !important;
   }
 
-  .deck-slide--end .site-footer {
-    padding: 24px 18px 36px !important;
-  }
-
   .footer-grid {
     grid-template-columns: 1fr 1fr !important;
-    gap: 18px !important;
+    gap: 20px !important;
   }
 }
 
-/* 9. ПЕРЕВОРОТ ТЕЛЕФОНА В ГОРИЗОНТАЛЬНЫЙ РЕЖИМ (LANDSCAPE, высота <= 520px) */
+/* =========================================================
+   ПЕРЕВОРОТ ТЕЛЕФОНА В ГОРИЗОНТАЛЬНЫЙ РЕЖИМ (LANDSCAPE)
+   ========================================================= */
+
 @media (max-height: 520px) and (orientation: landscape) {
+  /* Полностью прячем верхнюю панель при перевороте экрана, чтобы ничего не мешало */
   .navbar,
-  .nav-github,
-  .deck-counter,
-  .deck-dot-label,
-  .deck-arrows,
-  .hero-bottom-caption,
-  .academy-diagonal {
+  .nav-github {
     display: none !important;
   }
 
+  .deck-slide .hero {
+    min-height: auto !important;
+    padding: 28px 24px !important;
+  }
+
   .deck-slide > section {
-    padding: 20px 32px 16px 24px !important;
+    padding: 36px 24px !important;
   }
 
-  /* Hero в горизонтальном режиме */
-  .hero-title {
-    font-size: 28px !important;
-    margin-bottom: 8px !important;
-  }
-
-  .hero-subtitle {
-    font-size: 11px !important;
-    line-height: 1.4 !important;
-    margin-bottom: 14px !important;
-  }
-
-  .hero-actions {
-    flex-direction: row !important;
-    margin-bottom: 10px !important;
-  }
-
-  .hero-actions .btn {
-    width: auto !important;
-    height: 40px !important;
-    padding: 0 18px !important;
-  }
-
-  /* Слайд с маскотом в горизонтальном режиме (от края до края) */
   .deck-slide .academy-section {
-    padding: 16px 0 0 0 !important;
-    width: 100% !important;
+    padding: 28px 0 0 0 !important;
   }
 
   .academy-container {
     display: grid !important;
     grid-template-columns: 1.3fr 0.7fr !important;
     text-align: left !important;
-    align-items: center !important;
-    padding: 0 28px !important;
-    gap: 16px !important;
-  }
-
-  .academy-title {
-    font-size: 22px !important;
-    margin-bottom: 4px !important;
-  }
-
-  .academy-subtitle {
-    font-size: 9px !important;
-    margin-bottom: 6px !important;
-  }
-
-  .academy-desc {
-    font-size: 12px !important;
-    line-height: 1.4 !important;
+    padding: 0 24px 20px !important;
   }
 
   .academy-mascot canvas {
-    height: 145px !important;
+    height: 155px !important;
   }
 
   .academy-bar {
-    width: 100% !important;
-    padding: 10px 20px !important;
-    border-radius: 16px 16px 0 0 !important;
+    padding: 12px 20px !important;
   }
 
   .academy-bar-inner {
     display: flex !important;
-    justify-content: space-between !important;
     flex-wrap: nowrap !important;
-    gap: 6px !important;
+    gap: 8px !important;
   }
 
   button.role-item {
-    padding: 6px 10px !important;
-    font-size: 9.5px !important;
+    padding: 7px 10px !important;
+    font-size: 10px !important;
   }
 }
+
