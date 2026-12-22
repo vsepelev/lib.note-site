@@ -37,7 +37,7 @@ html, body {
 }
 
 .navbar {
-  padding-right: 76px !important;
+    display: none !important;
 }
 
 /* Центрируем слайды с FAQ и финальным экраном, а слайдер технологий оставляем сверху */
@@ -247,7 +247,7 @@ html, body {
    ========================================================= */
 
 /* 1. Адаптация для телефонов и планшетов (до 960px) */
-@media (max-width: 960px) {
+@media (max-width: 960px), (max-height: 520px) and (orientation: landscape){
   .navbar {
     height: 64px !important;
     padding: 0 16px !important;
@@ -290,8 +290,7 @@ html, body {
 
   /* Общие отступы секций */
   .deck-slide > section {
-    padding: 76px 22px 28px 16px !important;
-    justify-content: flex-start !important;
+    padding-top: 28px !important;
   }
 
   /* Слайд 01 (Hero) */
@@ -354,8 +353,7 @@ html, body {
 
   /* Слайд 03 (Маскот и сценарии) */
   .deck-slide .academy-section {
-    padding: 72px 0 0 !important;
-    justify-content: space-between !important;
+    padding-top: 24px !important;
   }
 
   .academy-container {
@@ -403,8 +401,9 @@ html, body {
 
   .academy-bar-inner {
     display: grid !important;
-    grid-template-columns: 1fr 1fr !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
     gap: 8px !important;
+    width: 100% !important;
   }
 
   button.role-item {
@@ -543,7 +542,7 @@ html, body {
 }
 
 /* 2. ПЕРЕВОРОТ ТЕЛЕФОНА В ГОРИЗОНТАЛЬНЫЙ РЕЖИМ (LANDSCAPE, высота <= 520px) */
-@media (max-height: 520px) and (orientation: landscape) {
+@media (max-width: 960px) {
   .navbar {
     height: 52px !important;
     padding: 0 20px !important;
@@ -630,7 +629,11 @@ html, body {
   }
 
   .academy-bar {
-    padding: 8px 20px !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 16px 14px 22px !important;
+    border-radius: 20px 20px 0 0 !important;
+    box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.25);
   }
 
   .academy-bar-inner {
@@ -641,7 +644,18 @@ html, body {
   }
 
   button.role-item {
-    padding: 6px 10px !important;
+    width: 100% !important;
+    padding: 8px 10px !important;
     font-size: 9.5px !important;
+    letter-spacing: 0.04em !important;
+    justify-content: flex-start !important;
+    text-align: left !important;
+    gap: 8px !important;
+    border-radius: 14px !important;
+    overflow: hidden;
+  }
+  button.role-item span:last-child {
+    line-height: 1.25 !important;
+    white-space: normal !important;
   }
 }
